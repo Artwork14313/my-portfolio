@@ -16,6 +16,25 @@ const projects = [
     action: "Visit website",
   },
   {
+    title: "SwineLocate",
+    description:
+      "A QR-Based Web and Mobile Application For Swine Traceability and Management with Offline access & Data Synchronization.",
+    image: "/swinelocate1.png",
+    alt: "Preview of the swine management system",
+    technologies: ["Laravel", "Blade", "Tailwind CSS", "MySQL"],
+    gallery: [
+      "/swinelocate2.png",
+      "/swinelocate3.png",
+      "/swinelocate4.png",
+      "/swinelocate5.png",
+      "/swinelocate1.png",
+      "/swinelocate6.png",
+      "/swinelocate7.png",
+      "/swinelocate8.png",
+      "/swinelocate9.png",
+    ],
+  },
+  {
     title: "Disaster Response Management System",
     description:
       "A disaster response management system with decision-support tools, developed for the Escalante City DRRMO.",
