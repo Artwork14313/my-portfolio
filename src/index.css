@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 :root {
@@ -36,6 +37,26 @@ textarea {
   background: #facc15;
 }
 
+/* Role Text Uncover Animation */
+@keyframes uncoverText {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-12px);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0);
+  }
+}
+
+.role-reveal {
+  animation: uncoverText 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

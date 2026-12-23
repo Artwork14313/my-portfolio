@@ -13,6 +13,7 @@ const roles = [
 export default function Landing() {
   const [roleIndex, setRoleIndex] = useState(0);
   const cardRef = useRef(null);
+  const [isRevealing, setIsRevealing] = useState(false);
 
   const handlePointerMove = (event) => {
     const card = cardRef.current;
@@ -41,7 +42,14 @@ export default function Landing() {
 
   useEffect(() => {
     const interval = window.setInterval(() => {
-      setRoleIndex((index) => (index + 1) % roles.length);
+      setIsRevealing(true);
+
+      const revealTimeout = window.setTimeout(() => {
+        setRoleIndex((index) => (index + 1) % roles.length);
+        setIsRevealing(false);
+      }, 500);
+
+      return () => window.clearTimeout(revealTimeout);
     }, 2800);
 
     return () => window.clearInterval(interval);
@@ -69,10 +77,26 @@ export default function Landing() {
               Dionisio
               <span className="block text-yellow-400">Miñano.</span>
             </h1>
-            <p className="mt-6 min-h-8 text-xl font-medium text-slate-300 sm:text-2xl">
-              {roles[roleIndex]}
-              <span className="ml-1 inline-block h-6 w-px animate-pulse bg-yellow-400 align-middle" />
-            </p>
+            <div className="mt-6 min-h-9 text-xl font-medium text-slate-300 sm:text-2xl">
+                <span className="ml-1 inline-block h-8 w-px animate-pulse bg-yellow-400 align-middle" />
+              <span className="relative inline-block overflow-hidden align-bottom">
+                <span
+                  key={roleIndex}
+                  className="role-reveal block ml-1"
+                >
+                  {roles[roleIndex]}
+                </span>
+
+                <span
+                  className={`absolute inset-0 bg-yellow-400 transition-transform duration-500 ease-in-out ${isRevealing
+                      ? "translate-x-0"
+                      : "-translate-x-full"
+                    }`}
+                />
+              </span>
+
+
+            </div>
             <p className="mt-4 max-w-xl text-base leading-7 text-slate-400 sm:text-lg sm:leading-8">
               I design and build thoughtful digital experiences—bringing
               together clean code, considered visuals, and practical problem
